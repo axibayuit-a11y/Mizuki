@@ -20,9 +20,6 @@ import { LinkPreset } from "../types/config";
  *     LinkPreset.Anime      → 番剧
  *     LinkPreset.Diary      → 日记
  *     LinkPreset.Albums     → 相册
- *     LinkPreset.Projects   → 项目
- *     LinkPreset.Skills     → 技能
- *     LinkPreset.Timeline   → 时间线
  *
  *   示例：
  *     links: [LinkPreset.Home, LinkPreset.Archive]
@@ -52,12 +49,12 @@ import { LinkPreset } from "../types/config";
  *
  * 【一级下拉菜单】（一个父级 + 多个子项）
  *   {
- *     name: "Links",
- *     url: "/links/",
- *     icon: "material-symbols:link",
+ *     name: "Resources",
+ *     url: "/resources/",
+ *     icon: "material-symbols:folder",
  *     children: [
- *       { name: "GitHub",   url: "https://github.com", external: true, icon: "fa7-brands:github" },
- *       { name: "Bilibili", url: "https://bilibili.com", external: true, icon: "fa7-brands:bilibili" },
+ *       { name: "Docs", url: "/docs/", icon: "material-symbols:description" },
+ *       { name: "RSS", url: "/rss/", icon: "material-symbols:rss-feed" },
  *     ]
  *   }
  *
@@ -68,8 +65,8 @@ import { LinkPreset } from "../types/config";
  *     url: "#",
  *     icon: "material-symbols:more-horiz",
  *     children: [
- *       LinkPreset.Projects,                                    // 使用预设
- *       { name: "Skills", url: "/skills/", icon: "material-symbols:psychology" }, // 自定义
+ *       LinkPreset.Albums,                                      // 使用预设
+ *       { name: "Docs", url: "/docs/", icon: "material-symbols:description" }, // 自定义
  *     ]
  *   }
  *
@@ -133,33 +130,6 @@ export const navBarConfig: NavBarConfig = {
 		// 预设链接：归档
 		LinkPreset.Archive,
 
-		// 自定义一级下拉菜单示例：外部链接集合
-		{
-			name: "Links",
-			url: "/links/",
-			icon: "material-symbols:link",
-			children: [
-				{
-					name: "GitHub",
-					url: "https://github.com/LyraVoid/Mizuki",
-					external: true, // 外部链接，新标签页打开
-					icon: "fa7-brands:github",
-				},
-				{
-					name: "Bilibili",
-					url: "https://space.bilibili.com/701864046",
-					external: true,
-					icon: "fa7-brands:bilibili",
-				},
-				{
-					name: "Gitee",
-					url: "https://gitee.com/matsuzakayuki/Mizuki",
-					external: true,
-					icon: "mdi:git",
-				},
-			],
-		},
-
 		// 自定义一级下拉菜单示例：个人内容页面
 		{
 			name: "My",
@@ -181,12 +151,6 @@ export const navBarConfig: NavBarConfig = {
 					url: "/albums/",
 					icon: "material-symbols:photo-library",
 				},
-				{
-					name: "Devices",
-					url: "/devices/",
-					icon: "material-symbols:devices",
-					external: false, // 内部链接，当前页导航
-				},
 			],
 		},
 
@@ -205,30 +169,6 @@ export const navBarConfig: NavBarConfig = {
 					name: "Friends",
 					url: "/friends/",
 					icon: "material-symbols:group",
-				},
-			],
-		},
-
-		// 自定义一级下拉菜单示例：其他页面
-		{
-			name: "Others",
-			url: "#", // "#" 作为占位 URL，点击不会跳转
-			icon: "material-symbols:more-horiz",
-			children: [
-				{
-					name: "Projects",
-					url: "/projects/",
-					icon: "material-symbols:work",
-				},
-				{
-					name: "Skills",
-					url: "/skills/",
-					icon: "material-symbols:psychology",
-				},
-				{
-					name: "Timeline",
-					url: "/timeline/",
-					icon: "material-symbols:timeline",
 				},
 			],
 		},

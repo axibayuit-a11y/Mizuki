@@ -39,19 +39,4 @@ export const LinkPresets: Record<LinkPreset, NavBarLink> = {
 		url: "/albums/",
 		icon: "material-symbols:photo-library",
 	},
-	[LinkPreset.Projects]: {
-		name: i18n(I18nKey.projects),
-		url: "/projects/",
-		icon: "material-symbols:work",
-	},
-	[LinkPreset.Skills]: {
-		name: i18n(I18nKey.skills),
-		url: "/skills/",
-		icon: "material-symbols:psychology",
-	},
-	[LinkPreset.Timeline]: {
-		name: i18n(I18nKey.timeline),
-		url: "/timeline/",
-		icon: "material-symbols:timeline",
-	},
 };
